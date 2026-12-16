@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atabek Shamshetovich — Entrepreneur & Founder</title>
+<meta name="claude:search" content="A personal portfolio page of an entrepreneur, dark graphite with bronze and gold accents. A rotating photo carousel sits beside the introduction, followed by a row of five project logos. Selecting a project opens a details window. Also known as a founder profile or business portfolio website.">
+<meta name="description" content="Atabek Shamshetovich is an entrepreneur from Uzbekistan building ventures in travel technology, football, defense technology, gold trade and aerospace.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#242321">
+<meta property="og:title" content="Atabek Shamshetovich — Entrepreneur &amp; Founder">
+<meta property="og:description" content="Building businesses. Creating opportunities. Connecting markets.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav__brand" href="#top" aria-label="Atabek Shamshetovich, home">SH A.</a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__photo">
+      <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Photos of Atabek">
+        <div class="carousel__frame">
+          <img class="slide is-active" src="assets/atabek-1.jpg" alt="Atabek in a black suit, seated in an office">
+          <img class="slide" src="assets/atabek-2.jpg" alt="Atabek in a black suit, standing in his office" loading="lazy">
+          <img class="slide" src="assets/atabek-3.jpg" alt="Portrait of Atabek wearing glasses" loading="lazy">
+        </div>
+        <div class="carousel__dots" role="tablist" aria-label="Choose photo"></div>
+      </div>
+    </div>
+
+    <div class="hero__text">
+      <p class="label">Entrepreneur · Founder</p>
+      <h1>Atabek Shamshetovich</h1>
+      <p class="hero__tagline">Building businesses. Creating opportunities. Connecting markets.</p>
+      <p>I am an entrepreneur from Uzbekistan with experience in business management, strategic development and international cooperation. My interests run through travel technology, sports, international trade, and aerospace and military innovation.</p>
+      <p>My vision is to build internationally connected businesses that create long-term value, encourage innovation and form meaningful partnerships across industries and markets.</p>
+      <a class="btn" href="#projects">Explore my projects</a>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="label">My projects</h2>
+    <ul class="grid" id="projectGrid"></ul>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <h2 class="label">Contact me</h2>
+  <ul class="contact__links">
+    <!-- TODO: replace each "#" with the client's real link -->
+    <li><a href="#" data-todo="linkedin">LinkedIn</a></li>
+    <li><a href="#" data-todo="whatsapp">WhatsApp</a></li>
+    <li><a href="#" data-todo="gmail">Gmail</a></li>
+    <li><a href="#" data-todo="instagram">Instagram</a></li>
+  </ul>
+  <p class="contact__legal">© 2026 Atabek Shamshetovich</p>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <button class="modal__close" id="mClose" aria-label="Close">×</button>
+  <div class="modal__head">
+    <div class="tile" id="mLogo"></div>
+    <div>
+      <h3 id="mTitle"></h3>
+      <p id="mSub"></p>
+    </div>
+  </div>
+  <div class="modal__body" id="mBody"></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
