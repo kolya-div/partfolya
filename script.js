@@ -33,6 +33,40 @@ function renderGrid() {
   });
 }
 
+// ---- video stage: one large player and a strip of thumbnails
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function videoStage(p, videos) {
+  const wrap = el('div', { class: 'vstage' });
+  const frame = el('div', { class: 'vstage__main' });
+  const vid = el('video', { controls: '', playsinline: '', preload: 'metadata' });
+  frame.appendChild(vid);
+  const thumbs = el('div', { class: 'vthumbs', role: 'list' });
+  const buttons = videos.map((v, i) => {
+    const b = el('button', { class: 'vthumb', type: 'button', role: 'listitem', 'aria-label': `${p.name}, ${UI[lang].videoN} ${i + 1}` }, [
+      el('img', { src: `${v.src}.jpg`, alt: '', loading: 'lazy' }),
+      el('span', { class: 'vthumb__time', text: fmt(v.d) })
+    ]);
+    b.addEventListener('click', () => show(i, true));
+    thumbs.appendChild(b);
+    return b;
+  });
+  function show(i, play) {
+    const v = videos[i];
+    vid.pause();
+    vid.setAttribute('poster', `${v.src}.jpg`);
+    vid.src = `${v.src}.mp4`;
+    vid.setAttribute('aria-label', `${p.name}, ${UI[lang].videoN} ${i + 1}`);
+    frame.dataset.ratio = v.ratio === '16/9' ? 'wide' : 'tall';
+    vid.style.aspectRatio = v.ratio;
+    buttons.forEach((b, k) => b.classList.toggle('is-on', k === i));
+    if (play) vid.play().catch(() => {});
+  }
+  show(0, false);
+  wrap.append(frame);
+  if (videos.length > 1) wrap.append(thumbs);
+  return wrap;
+}
+
 // ---- modal
 const modal = document.getElementById('modal');
 let openIndex = null;
@@ -64,13 +98,7 @@ function renderModal() {
   }
   if (m && m.videos) {
     body.appendChild(el('h4', { text: UI[lang].videosTitle }));
-    body.appendChild(el('div', { class: 'videos' }, m.videos.map((v, i) => {
-      const vid = el('video', {
-        controls: '', playsinline: '', preload: 'none', poster: `${v.src}.jpg`,
-        src: `${v.src}.mp4`, style: `aspect-ratio:${v.ratio}`, 'aria-label': `${p.name}, ${UI[lang].videoN} ${i + 1}`
-      });
-      return el('div', { class: v.ratio === '16/9' ? 'video video--wide' : 'video' }, [vid]);
-    })));
+    body.appendChild(videoStage(p, m.videos));
   }
   if (t.tagline) body.appendChild(el('p', { class: 'tagline', text: t.tagline }));
 }

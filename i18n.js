@@ -65,8 +65,8 @@ const PROJECTS = [
   {
     id: 'tickbron', name: 'TICKBRON', logo: 'assets/tickbron.jpg', bg: 'cream',
     media: { videos: [
-      { src: 'media/tickbron-paris', ratio: '9/16' }, { src: 'media/tickbron-booking', ratio: '9/16' },
-      { src: 'media/tickbron-italy', ratio: '9/16' }, { src: 'media/tickbron-travel', ratio: '9/16' }
+      { src: 'media/tickbron-paris', ratio: '9/16', d: 6 }, { src: 'media/tickbron-booking', ratio: '9/16', d: 15 },
+      { src: 'media/tickbron-italy', ratio: '9/16', d: 12 }, { src: 'media/tickbron-travel', ratio: '9/16', d: 20 }
     ] },
     en: {
       full: 'International TravelTech Platform',
@@ -139,7 +139,7 @@ const PROJECTS = [
     id: 'lepos', name: 'FC LEPOS', logo: 'assets/lepos.jpg', fit: 'contain',
     media: {
       photos: ['media/lepos-archive-1', 'media/lepos-archive-2', 'media/lepos-archive-3', 'media/lepos-archive-4'],
-      videos: [{ src: 'media/lepos-call', ratio: '16/9' }, { src: 'media/lepos-samson', ratio: '9/16' }, { src: 'media/lepos-academy-1', ratio: '9/16' }, { src: 'media/lepos-academy-2', ratio: '9/16' }]
+      videos: [{ src: 'media/lepos-call', ratio: '16/9', d: 43 }, { src: 'media/lepos-samson', ratio: '9/16', d: 41 }, { src: 'media/lepos-academy-1', ratio: '9/16', d: 18 }, { src: 'media/lepos-academy-2', ratio: '9/16', d: 19 }]
     },
     en: {
       full: 'International Football Scouting & Development',
@@ -233,7 +233,7 @@ const PROJECTS = [
     id: 'agb', name: 'AGB', logo: 'assets/agb.jpg', bg: 'black',
     media: {
       photos: ['media/agb-poster'],
-      videos: [{ src: 'media/agb-intro', ratio: '16/9' }, { src: 'media/agb-africa', ratio: '9/16' }]
+      videos: [{ src: 'media/agb-intro', ratio: '16/9', d: 11 }, { src: 'media/agb-africa', ratio: '9/16', d: 25 }]
     },
     en: {
       full: 'Atabek Gold Brokerage',
