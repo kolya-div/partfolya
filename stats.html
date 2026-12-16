@@ -27,6 +27,7 @@ td{padding:.5rem 1rem;border-bottom:1px solid rgba(146,118,79,.25)}td:last-child
 .login{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
 .login input{flex:1;min-width:12rem;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--bronze);background:var(--card);color:var(--white);font:inherit}
 .login button{padding:.8rem 1.6rem;border-radius:10px;border:1px solid var(--bronze);background:var(--bronze);color:var(--graphite);font:600 1rem inherit;cursor:pointer}
+.login .eye{background:none;color:var(--gold)}
 .err{margin-top:1rem;background:#4a2b2b;color:#f3c4c4;padding:1rem;border-radius:10px}
 </style>
 </head>
@@ -42,8 +43,10 @@ function askPassword(message) {
   out.replaceChildren();
   sub.textContent = 'Enter the password to see the statistics.';
   const form = el('form', { className: 'login' });
-  const input = el('input', { type: 'password', placeholder: 'Password', autocomplete: 'off', required: true });
-  form.append(input, el('button', { type: 'submit' }, 'Open'));
+  const input = el('input', { type: 'text', placeholder: 'Password', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, required: true });
+  const eye = el('button', { type: 'button', className: 'eye' }, 'Hide');
+  eye.addEventListener('click', () => { const hide = input.type === 'text'; input.type = hide ? 'password' : 'text'; eye.textContent = hide ? 'Show' : 'Hide'; });
+  form.append(input, eye, el('button', { type: 'submit' }, 'Open'));
   form.addEventListener('submit', e => { e.preventDefault(); load(input.value); });
   out.append(form);
   if (message) out.append(el('div', { className: 'err' }, message));
