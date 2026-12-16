@@ -1,78 +1,92 @@
-const ventures = [
-  {
-    id: 'arf', name: 'ARF', full: 'Autonomous Response Force', logo: 'assets/arf.jpg', fit: 'contain',
-    short: 'AI-powered autonomous surveillance, target detection, recognition, tracking and intelligent threat response.',
-    body: `<dl class="facts"><div><dt>Sector</dt><dd>Defense technology</dd></div><div><dt>Approach</dt><dd>AI-powered, autonomous</dd></div></dl><h4>Overview</h4><p>An advanced defense technology initiative focused on AI-powered autonomous surveillance, target detection, recognition, tracking, and intelligent threat response systems.</p><h4>Focus areas</h4><ul class="focus"><li>Autonomous surveillance</li><li>Target detection and recognition</li><li>Tracking</li><li>Intelligent threat response</li></ul>`
-  },
-  {
-    id: 'shaf', name: 'SHAF', full: 'Shamshetovich Air Force', logo: 'assets/shaf.jpg', bg: 'black',
-    short: 'Unmanned aerial vehicles and advanced military drone solutions. Made in Uzbekistan.',
-    body: `<dl class="facts"><div><dt>Sector</dt><dd>Aerospace and technology</dd></div><div><dt>Origin</dt><dd>Made in Uzbekistan</dd></div></dl><h4>Overview</h4><p>An aerospace and technology initiative focused on unmanned aerial vehicles (UAVs) and advanced military drone solutions.</p><h4>Focus areas</h4><ul class="focus"><li>Unmanned aerial vehicles (UAVs)</li><li>Advanced military drone solutions</li></ul>`
-  },
-  {
-    id: 'agb', name: 'AGB', full: 'Atabek Gold Brokerage', logo: 'assets/agb.jpg', bg: 'black',
-    short: 'Gold sourcing and international trade, connecting global suppliers with emerging markets.',
-    body: `<dl class="facts"><div><dt>Sector</dt><dd>Precious metals and commodities trading</dd></div><div><dt>Focus</dt><dd>Gold</dd></div></dl><h4>Overview</h4><p>A precious metals and commodities trading initiative focused on gold sourcing, international trade, strategic partnerships, and connecting global suppliers with emerging markets.</p><h4>Focus areas</h4><ul class="focus"><li>Gold sourcing</li><li>International trade</li><li>Strategic partnerships</li><li>Connecting global suppliers with emerging markets</li></ul>`
-  },
-  {
-    id: 'tickbron', name: 'TICKBRON', full: 'International Travel Technology Platform', logo: 'assets/tickbron.jpg', bg: 'cream',
-    short: 'A global hotel booking platform for travellers and hospitality partners.',
-    body: `<dl class="facts"><div><dt>Sector</dt><dd>TravelTech</dd></div><div><dt>Markets</dt><dd>Uzbekistan, Dubai (UAE), Nigeria</dd></div><div><dt>Models</dt><dd>B2C and B2B</dd></div></dl>
-      <p>TICKBRON is an international TravelTech initiative focused on developing a digital platform for global hotel reservations and hospitality services, with business development activities in Uzbekistan, Dubai (United Arab Emirates), and Nigeria.</p>
-      <p style="margin-top:.8rem">The project aims to connect travellers, hotels, and international business partners through an accessible and technology-driven booking ecosystem.</p>
-      <h4>Vision</h4>
-      <p>To build a globally recognised TravelTech platform that simplifies accommodation booking and connects the international hospitality industry through digital innovation.</p>
-      <h4>Mission</h4>
-      <p>To make travel more accessible through convenient booking solutions, expanding international hotel partnerships, and creating new opportunities for cooperation across global markets.</p>
-      <h4>Business development</h4>
-      <p>TICKBRON is built around two strategic directions: B2C and B2B. The B2C model focuses on individual travellers and international hotel reservations. The B2B model focuses on hotel partnerships, corporate accommodation solutions, and hospitality distribution.</p>
-      <h4>International presence and market development</h4>
-      <p>TICKBRON is developing its business presence across Uzbekistan, Dubai (United Arab Emirates), and Nigeria, while exploring opportunities in other international markets, particularly across Europe, Asia, Africa, and the Middle East.</p>
-      <h4>Technology and innovation</h4>
-      <p>TICKBRON aims to integrate artificial intelligence, multilingual customer assistance, automated business processes, and CRM solutions to create an efficient and scalable operational ecosystem.</p>
-      <h4>Long-term ambition</h4>
-      <p>To establish TICKBRON as an internationally competitive TravelTech brand, connecting people, accommodation providers, and business opportunities across borders.</p>
-      <p class="tagline">Think Globally. Connect Internationally. Travel Without Boundaries.</p>`
-  },
-  {
-    id: 'lepos', name: 'FC LEPOS', full: 'Football Club', logo: 'assets/lepos.jpg', fit: 'contain',
-    short: 'Developing young talent and building competitive football teams.',
-    body: `<dl class="facts"><div><dt>Sector</dt><dd>Sports</dd></div><div><dt>Focus</dt><dd>Football development</dd></div></dl><h4>Overview</h4><p>A football development initiative focused on nurturing young talent, building competitive football teams, fostering international partnerships, and creating opportunities for aspiring players through professional football development.</p><h4>Focus areas</h4><ul class="focus"><li>Nurturing young talent</li><li>Building competitive football teams</li><li>Fostering international partnerships</li><li>Creating opportunities for aspiring players</li></ul>`
-  }
-];
+// Texts live in i18n.js (UI, PROJECTS). Every visit starts in English.
+let lang = 'en';
+const LANGS = ['en', 'ru', 'uz'];
 
-// Order from the client's hand sketch: Tickbron, FC Lepos, ARF, AGB, SHAF
-const order = ['tickbron', 'lepos', 'arf', 'agb', 'shaf'];
-ventures.sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id));
+const el = (tag, props = {}, children = []) => {
+  const n = document.createElement(tag);
+  Object.entries(props).forEach(([k, v]) => (k === 'text' ? (n.textContent = v) : n.setAttribute(k, v)));
+  children.forEach(c => n.appendChild(c));
+  return n;
+};
 
-const tileHTML = v => `<div class="tile" ${v.bg ? `data-bg="${v.bg}"` : ''} ${v.fit ? `data-fit="${v.fit}"` : ''}><img src="${v.logo}" alt="${v.name} logo" loading="lazy"></div>`;
+function tile(p, cls = 'tile') {
+  const attrs = { class: cls };
+  if (p.bg) attrs['data-bg'] = p.bg;
+  if (p.fit) attrs['data-fit'] = p.fit;
+  return el('div', attrs, [el('img', { src: p.logo, alt: `${p.name} ${UI[lang].logoOf}`, loading: 'lazy' })]);
+}
 
-const list = document.getElementById('projectGrid');
-ventures.forEach((v, i) => {
-  const li = document.createElement('li');
-  li.innerHTML = `<button class="card" data-i="${i}" aria-haspopup="dialog">
-    ${tileHTML(v)}
-    <h3>${v.name}</h3><p class="card__full">${v.full}</p><p class="card__desc">${v.short}</p>
-    <span class="card__more">Read more</span></button>`;
-  list.appendChild(li);
-});
+// ---- project cards
+const grid = document.getElementById('projectGrid');
+function renderGrid() {
+  grid.replaceChildren();
+  PROJECTS.forEach((p, i) => {
+    const t = p[lang];
+    const card = el('button', { class: 'card', 'data-i': i, 'aria-haspopup': 'dialog' }, [
+      tile(p),
+      el('h3', { text: p.name }),
+      el('p', { class: 'card__full', text: t.full }),
+      el('p', { class: 'card__desc', text: t.short }),
+      el('span', { class: 'card__more', text: UI[lang].readMore })
+    ]);
+    grid.appendChild(el('li', {}, [card]));
+  });
+}
 
-// Modal
+// ---- modal
 const modal = document.getElementById('modal');
-list.addEventListener('click', e => {
+let openIndex = null;
+function renderModal() {
+  if (openIndex === null) return;
+  const p = PROJECTS[openIndex], t = p[lang];
+  const logo = tile(p); logo.id = 'mLogo';
+  document.getElementById('mLogo').replaceWith(logo);
+  document.getElementById('mTitle').textContent = p.name;
+  document.getElementById('mSub').textContent = t.full;
+  const body = document.getElementById('mBody');
+  body.replaceChildren();
+  const dl = el('dl', { class: 'facts' });
+  t.facts.forEach(([k, v]) => dl.appendChild(el('div', {}, [el('dt', { text: k }), el('dd', { text: v })])));
+  body.appendChild(dl);
+  t.blocks.forEach(b => {
+    if (b.h) body.appendChild(el('h4', { text: b.h }));
+    if (b.p) body.appendChild(el('p', { text: b.p }));
+    if (b.ul) body.appendChild(el('ul', { class: 'focus' }, b.ul.map(x => el('li', { text: x }))));
+  });
+  if (t.tagline) body.appendChild(el('p', { class: 'tagline', text: t.tagline }));
+}
+grid.addEventListener('click', e => {
   const b = e.target.closest('.card'); if (!b) return;
-  const v = ventures[b.dataset.i];
-  document.getElementById('mLogo').outerHTML = tileHTML(v).replace('class="tile"', 'class="tile" id="mLogo"');
-  document.getElementById('mTitle').textContent = v.name;
-  document.getElementById('mSub').textContent = v.full;
-  document.getElementById('mBody').innerHTML = v.body;
+  openIndex = +b.dataset.i;
+  renderModal();
   modal.scrollTop = 0;
   modal.showModal();
 });
+modal.addEventListener('close', () => { openIndex = null; });
 document.getElementById('mClose').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 
-// Photo carousel
+// ---- language
+function setLang(l) {
+  lang = l;
+  const u = UI[l];
+  document.documentElement.lang = l;
+  document.title = u.pageTitle;
+  document.querySelector('meta[name="description"]').setAttribute('content', u.pageDesc);
+  document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = u[n.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-alt]').forEach(n => n.setAttribute('alt', u[n.dataset.i18nAlt]));
+  document.querySelectorAll('[data-i18n-aria]').forEach(n => n.setAttribute('aria-label', u[n.dataset.i18nAria]));
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.querySelectorAll('.carousel__dots button').forEach((d, i) => d.setAttribute('aria-label', `${u.photoN} ${i + 1}`));
+  renderGrid();
+  renderModal();
+}
+document.querySelector('.lang').addEventListener('click', e => {
+  const b = e.target.closest('button[data-lang]');
+  if (b && LANGS.includes(b.dataset.lang)) setLang(b.dataset.lang);
+});
+
+// ---- photo carousel
 (function () {
   const root = document.getElementById('carousel');
   const slides = [...root.querySelectorAll('.slide')];
@@ -80,7 +94,7 @@ modal.addEventListener('click', e => { if (e.target === modal) modal.close(); })
   let cur = 0, timer;
   slides.forEach((_, i) => {
     const d = document.createElement('button');
-    d.setAttribute('role', 'tab'); d.setAttribute('aria-label', 'Photo ' + (i + 1));
+    d.setAttribute('role', 'tab');
     d.addEventListener('click', () => { go(i); restart(); });
     dots.appendChild(d);
   });
@@ -98,3 +112,5 @@ modal.addEventListener('click', e => { if (e.target === modal) modal.close(); })
   root.addEventListener('mouseleave', restart);
   go(0); restart();
 })();
+
+setLang('en');
