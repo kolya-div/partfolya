@@ -166,3 +166,21 @@ section{padding:clamp(3.5rem,8vw,6rem) clamp(1.25rem,5vw,4rem);max-width:1280px;
 .pdf__icon{flex:none;display:grid;place-items:center;width:2.6rem;height:3.2rem;border-radius:6px;background:var(--bronze);color:var(--graphite);font:700 .8rem var(--sans);letter-spacing:.05em}
 .pdf__name{flex:1;font-weight:600}
 .pdf__size{color:var(--muted);font-size:.85rem}
+
+/* design refresh */
+.hero__photo{position:relative}
+.hero__photo::before{content:"";position:absolute;inset:-12% -8%;background:radial-gradient(closest-side,rgba(146,118,79,.28),transparent 72%);pointer-events:none}
+.carousel{position:relative}
+.projects .label{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.06em;color:var(--white);font-weight:700;text-transform:none;display:flex;align-items:center;gap:1.2rem;margin-bottom:2.2rem}
+.projects .label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bronze),transparent)}
+.card{display:flex;flex-direction:column;height:100%;padding:.9rem .9rem 1.1rem;background:linear-gradient(180deg,#2c2a27,#262523);border:1px solid rgba(146,118,79,.35);border-radius:18px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.card .tile{border-radius:12px}
+.card:hover .tile{transform:none}
+.card__more{margin-top:auto;align-self:flex-start;padding-top:.9rem;border-bottom:0;position:relative}
+.card__more::after{content:"";display:block;height:1px;margin-top:.15rem;background:var(--bronze);transition:background .2s,width .3s;width:100%}
+.card:hover .card__more::after{background:var(--gold)}
+.grid>li{display:flex}
+.contact{background:linear-gradient(180deg,transparent,rgba(146,118,79,.1));padding-top:4rem}
+.contact .label{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.06em;color:var(--white);font-weight:700;text-transform:none}
+.contact__links a{padding:.85rem 1.7rem;background:rgba(47,45,42,.7)}
