@@ -139,7 +139,7 @@ const PROJECTS = [
     id: 'lepos', name: 'FC LEPOS', logo: 'assets/lepos.jpg', fit: 'contain',
     media: {
       photos: ['media/lepos-archive-1', 'media/lepos-archive-2', 'media/lepos-archive-3', 'media/lepos-archive-4'],
-      videos: [{ src: 'media/lepos-samson', ratio: '9/16' }, { src: 'media/lepos-academy-1', ratio: '9/16' }, { src: 'media/lepos-academy-2', ratio: '9/16' }]
+      videos: [{ src: 'media/lepos-call', ratio: '16/9' }, { src: 'media/lepos-samson', ratio: '9/16' }, { src: 'media/lepos-academy-1', ratio: '9/16' }, { src: 'media/lepos-academy-2', ratio: '9/16' }]
     },
     en: {
       full: 'International Football Scouting & Development',
