@@ -1,5 +1,5 @@
 // Returns visit statistics as JSON.
-// If the STATS_KEY environment variable is set in Netlify, ?key=... is required.
+// Requires the password (STATS_KEY in Netlify) in the x-stats-key header. Without STATS_KEY nobody gets in.
 import { getStore } from '@netlify/blobs';
 
 async function keys(store, prefix) {
@@ -11,10 +11,13 @@ async function keys(store, prefix) {
 }
 
 export default async (req) => {
-  const secret = (typeof Netlify !== 'undefined' && Netlify.env.get('STATS_KEY')) || process.env.STATS_KEY;
-  const given = new URL(req.url).searchParams.get('key');
-  if (secret && given !== secret) {
-    return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: { 'content-type': 'application/json' } });
+  // The password is stored only as the STATS_KEY environment variable in Netlify.
+  // Spaces are ignored, so "Word 123" and "Word123" are the same password.
+  const norm = s => String(s || '').replace(/\s+/g, '');
+  const secret = norm((typeof Netlify !== 'undefined' && Netlify.env.get('STATS_KEY')) || process.env.STATS_KEY);
+  const given = norm(req.headers.get('x-stats-key') || new URL(req.url).searchParams.get('key'));
+  if (!secret || given !== secret) {
+    return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
   }
 
   const store = getStore({ name: 'visits-v2', consistency: 'strong' });
