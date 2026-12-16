@@ -356,7 +356,8 @@ const PROJECTS = [
       facts: [['Sector', 'Aerospace and technology'], ['Origin', 'Made in Uzbekistan']],
       blocks: [
         { h: 'Overview', p: 'An aerospace and technology initiative focused on unmanned aerial vehicles (UAVs) and advanced military drone solutions.' },
-        { h: 'Focus areas', ul: ['Unmanned aerial vehicles (UAVs)', 'Advanced military drone solutions'] }
+        { h: 'Focus areas', ul: ['Unmanned aerial vehicles (UAVs)', 'Advanced military drone solutions'] },
+        { h: 'Investment and cooperation', p: 'SHAF is open to discussions with potential investors interested in supporting the project\'s realization and further development. Investment opportunities, financial requirements, and possible cooperation structures will be considered individually during direct business negotiations.' }
       ]
     },
     ru: {
@@ -365,7 +366,8 @@ const PROJECTS = [
       facts: [['Сфера', 'Аэрокосмос и технологии'], ['Происхождение', 'Сделано в Узбекистане']],
       blocks: [
         { h: 'Обзор', p: 'Аэрокосмическая и технологическая инициатива, сосредоточенная на беспилотных летательных аппаратах (БПЛА) и современных военных дронах.' },
-        { h: 'Направления', ul: ['Беспилотные летательные аппараты (БПЛА)', 'Современные военные дроны'] }
+        { h: 'Направления', ul: ['Беспилотные летательные аппараты (БПЛА)', 'Современные военные дроны'] },
+        { h: 'Инвестиции и сотрудничество', p: 'SHAF открыт к обсуждению с потенциальными инвесторами, заинтересованными в поддержке реализации и дальнейшего развития проекта. Возможности инвестирования, финансовые потребности и возможные формы сотрудничества рассматриваются индивидуально в ходе прямых деловых переговоров.' }
       ]
     },
     uz: {
@@ -374,7 +376,8 @@ const PROJECTS = [
       facts: [['Soha', 'Aerokosmik va texnologiya'], ['Ishlab chiqarilgan joy', 'O\'zbekistonda ishlab chiqarilgan']],
       blocks: [
         { h: 'Umumiy ma\'lumot', p: 'Uchuvchisiz uchish apparatlari (UAV) va ilg\'or harbiy dron yechimlariga qaratilgan aerokosmik va texnologiya tashabbusi.' },
-        { h: 'Asosiy yo\'nalishlar', ul: ['Uchuvchisiz uchish apparatlari (UAV)', 'Ilg\'or harbiy dron yechimlari'] }
+        { h: 'Asosiy yo\'nalishlar', ul: ['Uchuvchisiz uchish apparatlari (UAV)', 'Ilg\'or harbiy dron yechimlari'] },
+        { h: 'Investitsiya va hamkorlik', p: 'SHAF loyihani amalga oshirish va keyingi rivojlantirishni qo\'llab-quvvatlashdan manfaatdor potensial investorlar bilan muzokaralarga ochiq. Investitsiya imkoniyatlari, moliyaviy ehtiyojlar va hamkorlikning mumkin bo\'lgan shakllari to\'g\'ridan-to\'g\'ri biznes muzokaralarida har bir holat uchun alohida ko\'rib chiqiladi.' }
       ]
     }
   }
