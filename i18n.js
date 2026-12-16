@@ -201,7 +201,10 @@ const PROJECTS = [
   },
   {
     id: 'arf', name: 'ARF', logo: 'assets/arf.jpg', fit: 'contain',
-    pdf: { src: 'docs/ARF.pdf', size: '6.8 MB' },
+    media: {
+      photos: ['media/arf-photo-1', 'media/arf-photo-2', 'media/arf-photo-3', 'media/arf-photo-4'],
+      videos: [{ src: 'media/arf-promo-2', ratio: '16/9', d: 15 }, { src: 'media/arf-promo-1', ratio: '16/9', d: 8 }]
+    },
     en: {
       full: 'Autonomous Robotics & Future Systems',
       short: 'DefenceTech and autonomous mobility: intelligent multi-sensor perception and robotic platforms for high-risk environments.',
