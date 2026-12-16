@@ -106,7 +106,7 @@ document.querySelector('.lang').addEventListener('click', e => {
   function restart() {
     clearInterval(timer);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    timer = setInterval(() => go(cur + 1), 5000);
+    timer = setInterval(() => go(cur + 1), 3000);
   }
   root.addEventListener('mouseenter', () => clearInterval(timer));
   root.addEventListener('mouseleave', restart);
