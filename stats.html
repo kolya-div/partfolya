@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitors</title>
+<style>
+:root{--graphite:#242321;--card:#2f2d2a;--bronze:#92764F;--gold:#B9A17D;--white:#f3f0ea;--muted:#a39b8c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--graphite);color:#d9d2c5;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:clamp(1rem,4vw,3rem);max-width:60rem;margin:0 auto}
+h1{color:var(--white);font-size:1.6rem;margin-bottom:.25rem}
+.sub{color:var(--muted);margin-bottom:1.6rem;font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin-bottom:1.6rem}
+.card{background:var(--card);border-left:3px solid var(--bronze);border-radius:6px 12px 12px 6px;padding:1rem 1.1rem}
+.card b{display:block;font-size:2rem;color:var(--white);line-height:1.1}
+.card span{color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+h2{color:var(--gold);font-size:1.05rem;margin:1.6rem 0 .7rem}
+.bars{display:flex;align-items:flex-end;gap:3px;height:9rem;background:var(--card);border-radius:12px;padding:.8rem .8rem .4rem}
+.bar{flex:1;background:var(--bronze);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bar:hover{background:var(--gold)}
+.bar::after{content:attr(data-tip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;color:#fff;font-size:.72rem;padding:.15rem .4rem;border-radius:4px;display:none;margin-bottom:4px}
+.bar:hover::after{display:block}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:.3rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+td{padding:.5rem 1rem;border-bottom:1px solid rgba(146,118,79,.25)}td:last-child{text-align:right;color:var(--white)}
+.err{background:#4a2b2b;color:#f3c4c4;padding:1rem;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>Website visitors</h1>
+<p class="sub" id="sub">Loading…</p>
+<div id="out"></div>
+<script>
+(async () => {
+  const key = new URLSearchParams(location.search).get('key') || '';
+  const out = document.getElementById('out'), sub = document.getElementById('sub');
+  const el = (t, p = {}, h = '') => Object.assign(document.createElement(t), p, h ? { textContent: h } : {});
+  try {
+    const r = await fetch('/api/stats' + (key ? '?key=' + encodeURIComponent(key) : ''), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status === 401 ? 'Wrong or missing key' : 'Could not load statistics');
+    const d = await r.json();
+    sub.textContent = 'Updated ' + new Date(d.updatedAt).toLocaleString();
+    const cards = el('div', { className: 'cards' });
+    [['Total views', d.totalViews], ['Unique visitors', d.uniqueVisitors], ['Views today', d.today.views], ['Visitors today', d.today.visitors]]
+      .forEach(([l, v]) => { const c = el('div', { className: 'card' }); c.append(el('b', {}, String(v)), el('span', {}, l)); cards.append(c); });
+    out.append(cards, el('h2', {}, 'Last 30 days (visitors per day)'));
+    const max = Math.max(1, ...d.last30Days.map(x => x.visitors));
+    const bars = el('div', { className: 'bars' });
+    d.last30Days.forEach(x => { const b = el('div', { className: 'bar' }); b.style.height = Math.max(2, x.visitors / max * 100) + '%'; b.dataset.tip = x.date + ': ' + x.visitors + ' visitors, ' + x.views + ' views'; bars.append(b); });
+    const axis = el('div', { className: 'axis' }); axis.append(el('span', {}, d.last30Days[0].date), el('span', {}, d.last30Days[29].date));
+    out.append(bars, axis);
+    if (d.countries.length) {
+      out.append(el('h2', {}, 'Countries (views)'));
+      const t = el('table'); const names = new Intl.DisplayNames(['en'], { type: 'region' });
+      d.countries.slice(0, 15).forEach(c => { const tr = el('tr'); let n = c.country; try { if (n !== 'XX') n = names.of(n) + ' (' + n + ')'; else n = 'Unknown'; } catch (e) {} tr.append(el('td', {}, n), el('td', {}, String(c.views))); t.append(tr); });
+      out.append(t);
+    }
+  } catch (e) { sub.textContent = ''; out.append(el('div', { className: 'err' }, e.message)); }
+})();
+</script>
+</body>
+</html>

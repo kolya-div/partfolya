@@ -178,3 +178,13 @@ document.querySelectorAll('.lang').forEach(box => box.addEventListener('click', 
 })();
 
 setLang('en');
+
+// ---- anonymous visit counter (random id in this browser, no cookies, no IP stored)
+(function () {
+  if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+  try {
+    let id = localStorage.getItem('vid');
+    if (!id) { id = crypto.randomUUID(); localStorage.setItem('vid', id); }
+    fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }), keepalive: true }).catch(() => {});
+  } catch (e) { /* counter is optional */ }
+})();
