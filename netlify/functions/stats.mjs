@@ -17,7 +17,7 @@ export default async (req) => {
     return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: { 'content-type': 'application/json' } });
   }
 
-  const store = getStore('visits');
+  const store = getStore({ name: 'visits', consistency: 'strong' });
   const [views, uniq, dayVisitors] = await Promise.all([keys(store, 'view/'), keys(store, 'uniq/'), keys(store, 'day/')]);
 
   const perDay = {}, countries = {};
