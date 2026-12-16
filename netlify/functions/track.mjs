@@ -12,7 +12,7 @@ export default async (req, context) => {
   try { ({ id } = await req.json()); } catch { /* ignore */ }
   if (!/^[a-z0-9-]{8,64}$/i.test(id || '')) return new Response('bad id', { status: 400 });
 
-  const store = getStore({ name: 'visits', consistency: 'strong' });
+  const store = getStore({ name: 'visits-v2', consistency: 'strong' });
   const day = new Date().toISOString().slice(0, 10);
   const country = ((context.geo && context.geo.country && context.geo.country.code) || 'XX')
     .toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2) || 'XX';
