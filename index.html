@@ -78,7 +78,14 @@
 </footer>
 
 <dialog class="modal" id="modal" aria-labelledby="mTitle">
-  <button class="modal__close" id="mClose" data-i18n-aria="close" aria-label="Close">×</button>
+  <div class="modal__bar">
+    <div class="lang" role="group" data-i18n-aria="chooseLang" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+    </div>
+    <button class="modal__close" id="mClose" data-i18n-aria="close" aria-label="Close">×</button>
+  </div>
   <div class="modal__head">
     <div class="tile" id="mLogo"></div>
     <div>
@@ -87,6 +94,13 @@
     </div>
   </div>
   <div class="modal__body" id="mBody"></div>
+</dialog>
+
+<dialog class="vbox" id="vbox" aria-label="Video">
+  <button class="vbox__btn vbox__close" id="vClose" data-i18n-aria="close" aria-label="Close">×</button>
+  <video id="vPlayer" controls playsinline></video>
+  <button class="vbox__btn vbox__prev" id="vPrev" type="button" aria-label="Previous video">‹</button>
+  <button class="vbox__btn vbox__next" id="vNext" type="button" aria-label="Next video">›</button>
 </dialog>
 
 <script src="i18n.js"></script>

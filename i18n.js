@@ -14,7 +14,7 @@ const UI = {
     btn: 'Explore my projects',
     projectsTitle: 'My projects', readMore: 'Read more',
     contactTitle: 'Contact me',
-    close: 'Close', photosTitle: 'Photos', videosTitle: 'Videos', videoN: 'Video', chooseLang: 'Language', choosePhoto: 'Choose photo', photoN: 'Photo',
+    close: 'Close', docsTitle: 'Documents', pdfOpen: 'Open presentation (PDF)', photosTitle: 'Photos', videosTitle: 'Videos', videoN: 'Video', chooseLang: 'Language', choosePhoto: 'Choose photo', photoN: 'Photo',
     carouselLabel: 'Photos of Atabek', home: 'Atabek Shamshetovich, home',
     alt1: 'Atabek in a black suit, seated in an office',
     alt2: 'Atabek in a black suit, standing in his office',
@@ -33,7 +33,7 @@ const UI = {
     btn: 'Смотреть проекты',
     projectsTitle: 'Мои проекты', readMore: 'Подробнее',
     contactTitle: 'Связаться со мной',
-    close: 'Закрыть', photosTitle: 'Фото', videosTitle: 'Видео', videoN: 'Видео', chooseLang: 'Язык', choosePhoto: 'Выбрать фото', photoN: 'Фото',
+    close: 'Закрыть', docsTitle: 'Документы', pdfOpen: 'Открыть презентацию (PDF)', photosTitle: 'Фото', videosTitle: 'Видео', videoN: 'Видео', chooseLang: 'Язык', choosePhoto: 'Выбрать фото', photoN: 'Фото',
     carouselLabel: 'Фотографии Атабека', home: 'Атабек Шамшетович, главная',
     alt1: 'Атабек в чёрном костюме, сидит в офисе',
     alt2: 'Атабек в чёрном костюме, стоит в своём кабинете',
@@ -52,7 +52,7 @@ const UI = {
     btn: 'Loyihalarimni ko\'rish',
     projectsTitle: 'Mening loyihalarim', readMore: 'Batafsil',
     contactTitle: 'Men bilan bog\'lanish',
-    close: 'Yopish', photosTitle: 'Suratlar', videosTitle: 'Videolar', videoN: 'Video', chooseLang: 'Til', choosePhoto: 'Rasmni tanlash', photoN: 'Rasm',
+    close: 'Yopish', docsTitle: 'Hujjatlar', pdfOpen: 'Taqdimotni ochish (PDF)', photosTitle: 'Suratlar', videosTitle: 'Videolar', videoN: 'Video', chooseLang: 'Til', choosePhoto: 'Rasmni tanlash', photoN: 'Rasm',
     carouselLabel: 'Atabekning suratlari', home: 'Atabek Shamshetovich, bosh sahifa',
     alt1: 'Atabek qora kostyumda, ofisda o\'tiribdi',
     alt2: 'Atabek qora kostyumda, o\'z kabinetida turibdi',
@@ -201,31 +201,71 @@ const PROJECTS = [
   },
   {
     id: 'arf', name: 'ARF', logo: 'assets/arf.jpg', fit: 'contain',
+    pdf: { src: 'docs/ARF.pdf', size: '6.8 MB' },
     en: {
-      full: 'Autonomous Response Force',
-      short: 'AI-powered autonomous surveillance, target detection, recognition, tracking and intelligent threat response.',
-      facts: [['Sector', 'Defense technology'], ['Approach', 'AI-powered, autonomous']],
+      full: 'Autonomous Robotics & Future Systems',
+      short: 'DefenceTech and autonomous mobility: intelligent multi-sensor perception and robotic platforms for high-risk environments.',
+      facts: [['Sector', 'DefenceTech and autonomous mobility'], ['Core', 'AI, computer vision, sensor fusion'], ['Principle', 'Force preservation']],
       blocks: [
-        { h: 'Overview', p: 'An advanced defense technology initiative focused on AI-powered autonomous surveillance, target detection, recognition, tracking, and intelligent threat response systems.' },
-        { h: 'Focus areas', ul: ['Autonomous surveillance', 'Target detection and recognition', 'Tracking', 'Intelligent threat response'] }
+        { h: 'Executive overview', p: 'ARF (Autonomous Robotics & Future Systems) is a next-generation DefenceTech and autonomous mobility initiative engineering intelligent, multi-sensor perception and robotic platforms for high-risk operational environments. Operating at the convergence of Artificial Intelligence (AI), Autonomous Robotics, Computer Vision, Multi-Spectral Sensor Fusion, and Autonomous Mobility, ARF is designed to transform how defense forces, border agencies, and critical infrastructure operators conduct persistent surveillance, reconnaissance, and logistical operations.' },
+        { p: 'The foundational strategic mandate of ARF is force preservation: decoupling human operators from direct exposure to hazardous zones through remote supervision, continuous automated monitoring, and modular robotic deployment, reducing operational attrition, minimizing human risk, and saving lives.' },
+        { h: 'Technological vision and core architecture', p: 'ARF\'s long-term engineering vision centers on a unified, hardware-agnostic autonomy stack capable of real-time environmental perception, edge-processed situational awareness, and adaptive decision support in GPS-denied or communications-contested environments.' },
+        { ul: [
+          'Multi-spectral perception and computer vision: deep-learning neural networks optimized for low-latency edge inference, enabling real-time object detection, multi-class recognition, behavioral classification, and persistent multi-target tracking across dynamic terrain.',
+          '24/7 all-weather and nighttime operation: uncooled and cooled long-wave and mid-wave infrared (LWIR/MWIR) thermal imaging, low-light CMOS sensors, and LiDAR/radar arrays for uninterrupted visibility in darkness, adverse weather, and visually degraded environments (dust, smoke, fog).',
+          'Modular payload and platform agnosticism: a scalable, retrofit-ready architectural suite designed for integration onto commercial off-the-shelf (COTS) tactical platforms, such as Toyota utility and off-road chassis, as well as armored transport vehicles, unmanned ground vehicles (UGVs), and stationary observation towers.',
+          'Human-on-the-loop command and control (C2): built around remote human supervision and encrypted telemetry. Operators keep full situational oversight from protected command posts, receiving prioritized threat alerts and telemetry feeds without physical exposure to forward perimeters.'
+        ] },
+        { h: 'Strategic use cases and operational applications', ul: [
+          'Border surveillance and sovereign perimeter security: autonomous, continuous monitoring of remote, rugged, or extended border corridors, detecting unauthorized crossings, vehicle movements, and anomalous activity day and night without constant forward-deployed patrols.',
+          'Critical infrastructure protection: persistent perimeter defense and rapid anomaly verification for energy facilities, telecommunications hubs, transport corridors, and defense installations.',
+          'Tactical reconnaissance and force protection: forward-deployed mobile sensor nodes on light tactical vehicles, providing early warning and real-time awareness ahead of manned convoys.',
+          'Autonomous and semi-autonomous military logistics: tele-operated and supervised autonomous convoy support for resupply missions across high-threat routes, reducing personnel exposure to ambushes and hazardous terrain.'
+        ] }
       ]
     },
     ru: {
-      full: 'Autonomous Response Force',
-      short: 'Автономное наблюдение на основе ИИ, обнаружение, распознавание и сопровождение целей, интеллектуальное реагирование на угрозы.',
-      facts: [['Сфера', 'Оборонные технологии'], ['Подход', 'Автономные системы на основе ИИ']],
+      full: 'Autonomous Robotics & Future Systems',
+      short: 'DefenceTech и автономная мобильность: интеллектуальное мультисенсорное восприятие и роботизированные платформы для среды повышенного риска.',
+      facts: [['Сфера', 'DefenceTech и автономная мобильность'], ['Основа', 'ИИ, компьютерное зрение, слияние данных датчиков'], ['Принцип', 'Сохранение личного состава']],
       blocks: [
-        { h: 'Обзор', p: 'Передовая оборонно-технологическая инициатива, сосредоточенная на автономном наблюдении на основе искусственного интеллекта, обнаружении, распознавании и сопровождении целей, а также на системах интеллектуального реагирования на угрозы.' },
-        { h: 'Направления', ul: ['Автономное наблюдение', 'Обнаружение и распознавание целей', 'Сопровождение', 'Интеллектуальное реагирование на угрозы'] }
+        { h: 'Общий обзор', p: 'ARF (Autonomous Robotics & Future Systems) — инициатива нового поколения в сфере DefenceTech и автономной мобильности: разработка интеллектуальных мультисенсорных систем восприятия и роботизированных платформ для операций в условиях высокого риска. Работая на стыке искусственного интеллекта, автономной робототехники, компьютерного зрения, мультиспектрального слияния данных датчиков и автономной мобильности, ARF меняет подход оборонных структур, пограничных служб и операторов критической инфраструктуры к постоянному наблюдению, разведке и логистике.' },
+        { p: 'Главная стратегическая задача ARF — сохранение личного состава: вывод человека из опасных зон за счёт дистанционного контроля, непрерывного автоматического мониторинга и модульного роботизированного развёртывания. Это снижает потери, уменьшает риск для людей и спасает жизни.' },
+        { h: 'Технологическое видение и базовая архитектура', p: 'Долгосрочная инженерная цель ARF — единая платформа автономности, не привязанная к конкретному оборудованию, которая обеспечивает восприятие окружающей среды в реальном времени, оценку обстановки на самом устройстве и адаптивную поддержку решений там, где нет GPS или связь подавлена.' },
+        { ul: [
+          'Мультиспектральное восприятие и компьютерное зрение: нейронные сети глубокого обучения, оптимизированные для вывода с минимальной задержкой на самом устройстве. Они обнаруживают объекты, распознают несколько классов, классифицируют поведение и устойчиво сопровождают множество целей на сложной местности.',
+          'Работа 24/7 в любую погоду и ночью: неохлаждаемые и охлаждаемые длинноволновые и средневолновые инфракрасные (LWIR/MWIR) тепловизоры, CMOS-датчики для слабого освещения, массивы LiDAR и радаров — для непрерывной видимости в темноте, при плохой погоде и сниженной видимости (пыль, дым, туман).',
+          'Модульная нагрузка и независимость от платформы: масштабируемый набор, пригодный для установки на серийные тактические платформы (COTS), такие как внедорожные шасси Toyota, а также на бронированный транспорт, наземные беспилотные аппараты (UGV) и стационарные наблюдательные вышки.',
+          'Управление с человеком в контуре (Human-on-the-Loop, C2): удалённый контроль оператора и шифрованная телеметрия. Операторы сохраняют полную картину обстановки из защищённых командных пунктов, получают приоритетные оповещения об угрозах и данные телеметрии, не находясь на передовых рубежах.'
+        ] },
+        { h: 'Стратегические сценарии применения', ul: [
+          'Наблюдение за границей и охрана периметра государства: автономный непрерывный мониторинг удалённых, труднопроходимых и протяжённых участков границы; обнаружение незаконных пересечений, перемещения транспорта и необычной активности днём и ночью без постоянных передовых патрулей.',
+          'Защита критической инфраструктуры: постоянная охрана периметра и быстрая проверка аномалий на энергетических объектах, узлах связи, транспортных коридорах и оборонных объектах.',
+          'Тактическая разведка и защита сил: передовые мобильные сенсорные узлы на лёгких тактических автомобилях для раннего предупреждения и видения обстановки в реальном времени перед пилотируемыми колоннами.',
+          'Автономная и полуавтономная военная логистика: дистанционно управляемое и контролируемое автономное сопровождение колонн снабжения на маршрутах с высокой угрозой, снижающее риск засад и воздействия опасной местности на персонал.'
+        ] }
       ]
     },
     uz: {
-      full: 'Autonomous Response Force',
-      short: 'Sun\'iy intellektga asoslangan avtonom kuzatuv, nishonni aniqlash, tanish, kuzatib borish va tahdidga aqlli javob berish.',
-      facts: [['Soha', 'Mudofaa texnologiyalari'], ['Yondashuv', 'Sun\'iy intellektga asoslangan avtonom tizimlar']],
+      full: 'Autonomous Robotics & Future Systems',
+      short: 'DefenceTech va avtonom harakatlanish: xavfi yuqori muhitlar uchun aqlli ko\'p sensorli idrok va robot platformalari.',
+      facts: [['Soha', 'DefenceTech va avtonom harakatlanish'], ['Asos', 'Sun\'iy intellekt, kompyuter ko\'rishi, sensorlar integratsiyasi'], ['Tamoyil', 'Shaxsiy tarkibni saqlash']],
       blocks: [
-        { h: 'Umumiy ma\'lumot', p: 'Sun\'iy intellektga asoslangan avtonom kuzatuv, nishonni aniqlash, tanish va kuzatib borish hamda tahdidga aqlli javob berish tizimlariga qaratilgan ilg\'or mudofaa texnologiyalari tashabbusi.' },
-        { h: 'Asosiy yo\'nalishlar', ul: ['Avtonom kuzatuv', 'Nishonni aniqlash va tanish', 'Kuzatib borish', 'Tahdidga aqlli javob berish'] }
+        { h: 'Umumiy ko\'rinish', p: 'ARF (Autonomous Robotics & Future Systems) — xavfi yuqori operatsion muhitlar uchun aqlli ko\'p sensorli idrok tizimlari va robot platformalarini ishlab chiqadigan yangi avlod DefenceTech va avtonom harakatlanish tashabbusi. Sun\'iy intellekt, avtonom robototexnika, kompyuter ko\'rishi, ko\'p spektrli sensorlar integratsiyasi va avtonom harakatlanish tutashgan nuqtada ishlab, ARF mudofaa kuchlari, chegara xizmatlari va muhim infratuzilma operatorlarining doimiy kuzatuv, razvedka va logistika ishlarini o\'zgartirishni maqsad qilgan.' },
+        { p: 'ARFning asosiy strategik vazifasi — shaxsiy tarkibni saqlash: masofadan nazorat, uzluksiz avtomatik monitoring va modulli robot joylashtirish orqali odamni xavfli hududlardan chiqarish. Bu yo\'qotishlarni kamaytiradi, odamlar uchun xavfni pasaytiradi va jonlarni saqlab qoladi.' },
+        { h: 'Texnologik vizyon va asosiy arxitektura', p: 'ARFning uzoq muddatli muhandislik maqsadi — GPS bo\'lmagan yoki aloqa bostirilgan muhitlarda atrof-muhitni real vaqtda idrok etish, vaziyatni qurilmaning o\'zida baholash va moslashuvchan qaror qabul qilishni qo\'llab-quvvatlash imkonini beradigan, muayyan uskunaga bog\'lanmagan yagona avtonomiya platformasi.' },
+        { ul: [
+          'Ko\'p spektrli idrok va kompyuter ko\'rishi: qurilmaning o\'zida kam kechikish bilan ishlashga moslashtirilgan chuqur o\'rganish neyron tarmoqlari. Ular obyektlarni real vaqtda aniqlaydi, bir necha sinfni taniydi, xatti-harakatni tasniflaydi va murakkab relyefda ko\'p nishonni barqaror kuzatib boradi.',
+          '24/7 har qanday ob-havoda va tunda ishlash: sovutilmagan va sovutilgan uzun to\'lqinli hamda o\'rta to\'lqinli infraqizil (LWIR/MWIR) termal tasvir, kam yorug\'likka mo\'ljallangan CMOS sensorlar, LiDAR va radar massivlari — qorong\'ulikda, yomon ob-havoda va ko\'rinish yomonlashganda (chang, tutun, tuman) uzluksiz ko\'rinish uchun.',
+          'Modulli yuklama va platformadan mustaqillik: seriyali taktik platformalarga (COTS), masalan Toyota yengil yo\'l-yurish shassilariga, shuningdek zirhli transportga, yerdagi uchuvchisiz apparatlarga (UGV) va statsionar kuzatuv minoralariga o\'rnatishga mo\'ljallangan kengaytiriladigan to\'plam.',
+          'Odam nazoratidagi boshqaruv (Human-on-the-Loop, C2): operator masofadan nazorat qiladi, telemetriya shifrlangan. Operatorlar himoyalangan qo\'mondonlik punktlaridan vaziyatni to\'liq ko\'rib turadi, ustuvor tahdid signallari va telemetriya ma\'lumotlarini oldingi chegaralarda bo\'lmasdan oladi.'
+        ] },
+        { h: 'Strategik qo\'llash holatlari', ul: [
+          'Chegarani kuzatish va davlat perimetrini himoya qilish: olis, qiyin va uzun chegara yo\'laklarini avtonom va uzluksiz monitoring qilish; ruxsatsiz kesib o\'tish, transport harakati va g\'ayrioddiy faoliyatni kechayu kunduz doimiy oldingi patrullarsiz aniqlash.',
+          'Muhim infratuzilmani himoya qilish: energetika obyektlari, aloqa tugunlari, transport yo\'laklari va mudofaa obyektlarining perimetrini doimiy himoya qilish va g\'ayritabiiy holatlarni tez tekshirish.',
+          'Taktik razvedka va kuchlarni himoya qilish: odamlar boshqaradigan kolonnalar oldida erta ogohlantirish va vaziyatni real vaqtda ko\'rsatish uchun yengil taktik mashinalardagi oldingi mobil sensor tugunlari.',
+          'Avtonom va yarim avtonom harbiy logistika: yuqori xavfli yo\'llarda ta\'minot kolonnalarini masofadan boshqariladigan va nazorat qilinadigan avtonom kuzatib borish, shaxsiy tarkibning pistirma va xavfli hududlardan zarar ko\'rish xavfini kamaytiradi.'
+        ] }
       ]
     }
   },
