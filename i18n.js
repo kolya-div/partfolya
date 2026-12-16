@@ -3,10 +3,10 @@
 
 const UI = {
   en: {
-    pageTitle: 'Atabek Shamshetovich — Entrepreneur & Founder',
+    pageTitle: 'Atabek Shamshetovich — Entrepreneur, CEO & Founder',
     pageDesc: 'Atabek Shamshetovich is an entrepreneur from Uzbekistan building ventures in travel technology, football, defense technology, gold trade and aerospace.',
     navProjects: 'Projects', navContact: 'Contact',
-    role: 'Entrepreneur · Founder',
+    role: 'Entrepreneur · CEO · Founder',
     tagline: 'Building businesses. Creating opportunities. Connecting markets.',
     quote: 'I welcome opportunities for cooperation and meaningful partnerships.',
     intro1: 'I am an entrepreneur from Uzbekistan with experience in business management, strategic development and international cooperation. My interests run through travel technology, sports, international trade, and aerospace and military innovation.',
@@ -22,10 +22,10 @@ const UI = {
     logoOf: 'logo'
   },
   ru: {
-    pageTitle: 'Атабек Шамшетович — предприниматель и основатель',
+    pageTitle: 'Атабек Шамшетович — предприниматель, CEO и основатель',
     pageDesc: 'Атабек Шамшетович — предприниматель из Узбекистана, развивающий проекты в сфере туристических технологий, футбола, оборонных технологий, торговли золотом и аэрокосмической отрасли.',
     navProjects: 'Проекты', navContact: 'Контакты',
-    role: 'Предприниматель · Основатель',
+    role: 'Предприниматель · CEO · Основатель',
     tagline: 'Создаю бизнесы. Открываю возможности. Соединяю рынки.',
     quote: 'Открыт к сотрудничеству и значимым партнёрствам.',
     intro1: 'Я предприниматель из Узбекистана с опытом в управлении бизнесом, стратегическом развитии и международном сотрудничестве. Мои интересы охватывают туристические технологии, спорт, международную торговлю, а также аэрокосмические и военные инновации.',
@@ -41,10 +41,10 @@ const UI = {
     logoOf: 'логотип'
   },
   uz: {
-    pageTitle: 'Atabek Shamshetovich — tadbirkor va asoschi',
+    pageTitle: 'Atabek Shamshetovich — tadbirkor, CEO va asoschi',
     pageDesc: 'Atabek Shamshetovich — O\'zbekistonlik tadbirkor. Sayohat texnologiyalari, futbol, mudofaa texnologiyalari, oltin savdosi va aerokosmik sohalarida loyihalar quradi.',
     navProjects: 'Loyihalar', navContact: 'Aloqa',
-    role: 'Tadbirkor · Asoschi',
+    role: 'Tadbirkor · CEO · Asoschi',
     tagline: 'Biznes quraman. Imkoniyatlar yarataman. Bozorlarni bog\'layman.',
     quote: 'Hamkorlik va mazmunli sheriklik uchun imkoniyatlarga ochiqman.',
     intro1: 'Men O\'zbekistonlik tadbirkorman. Biznesni boshqarish, strategik rivojlantirish va xalqaro hamkorlik sohalarida tajribam bor. Qiziqishlarim sayohat texnologiyalari, sport, xalqaro savdo hamda aerokosmik va harbiy innovatsiyalarni qamrab oladi.',

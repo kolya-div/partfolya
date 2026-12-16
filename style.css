@@ -18,8 +18,7 @@ a{color:inherit}
 .label{font-size:.9rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.25rem,5vw,4rem);background:rgba(36,35,33,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(146,118,79,.45)}
-.nav__brand{font-size:1.6rem;font-weight:600;color:var(--gold);text-decoration:none;letter-spacing:.02em}
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;align-items:center;padding:1.1rem clamp(1.25rem,5vw,4rem);background:rgba(36,35,33,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(146,118,79,.45)}
 .nav__links{display:flex;gap:2rem}
 .nav__links a{text-decoration:none;color:var(--text);font-size:.95rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
 .nav__links a:hover{color:var(--gold)}
@@ -123,7 +122,6 @@ section{padding:clamp(3.5rem,8vw,6rem) clamp(1.25rem,5vw,4rem);max-width:1280px;
 @media (max-width:560px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .nav{padding-left:1rem;padding-right:1rem;gap:.5rem}
-  .nav__brand{font-size:1.3rem}
   .nav__links{gap:.7rem}
   .nav__links a{font-size:.72rem;letter-spacing:.04em}
   .lang{margin-left:.4rem;gap:0}
