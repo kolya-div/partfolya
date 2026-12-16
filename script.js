@@ -53,6 +53,25 @@ function renderModal() {
     if (b.p) body.appendChild(el('p', { text: b.p }));
     if (b.ul) body.appendChild(el('ul', { class: 'focus' }, b.ul.map(x => el('li', { text: x }))));
   });
+  const m = p.media;
+  if (m && m.photos) {
+    body.appendChild(el('h4', { text: t.photosTitle || UI[lang].photosTitle }));
+    body.appendChild(el('div', { class: 'gallery' }, m.photos.map((src, i) =>
+      el('a', { href: `${src}.jpg`, target: '_blank', rel: 'noopener' }, [
+        el('img', { src: `${src}.jpg`, alt: `${p.name}, ${UI[lang].photoN} ${i + 1}`, loading: 'lazy' })
+      ])
+    )));
+  }
+  if (m && m.videos) {
+    body.appendChild(el('h4', { text: UI[lang].videosTitle }));
+    body.appendChild(el('div', { class: 'videos' }, m.videos.map((v, i) => {
+      const vid = el('video', {
+        controls: '', playsinline: '', preload: 'none', poster: `${v.src}.jpg`,
+        src: `${v.src}.mp4`, style: `aspect-ratio:${v.ratio}`, 'aria-label': `${p.name}, ${UI[lang].videoN} ${i + 1}`
+      });
+      return el('div', { class: v.ratio === '16/9' ? 'video video--wide' : 'video' }, [vid]);
+    })));
+  }
   if (t.tagline) body.appendChild(el('p', { class: 'tagline', text: t.tagline }));
 }
 grid.addEventListener('click', e => {
@@ -62,7 +81,7 @@ grid.addEventListener('click', e => {
   modal.scrollTop = 0;
   modal.showModal();
 });
-modal.addEventListener('close', () => { openIndex = null; });
+modal.addEventListener('close', () => { openIndex = null; modal.querySelectorAll('video').forEach(v => v.pause()); });
 document.getElementById('mClose').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 
